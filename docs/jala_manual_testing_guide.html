@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JALA Manual Testing Assessment — Complete Results & Guide</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: linear-gradient(135deg, #1e3a8a, #0f172a); padding: 2.2rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 1.5rem; }
+    h1 { margin: 0 0 0.4rem; font-size: 1.9rem; color: #fff; }
+    h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; margin-top: 2rem; }
+    .sub { color: #cbd5e1; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; }
+    .kpi .num { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .kpi .lbl { font-size: 0.85rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: var(--card); border-radius: 8px; overflow: hidden; }
+    th, td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.92rem; }
+    th { background: #0b2447; color: #fff; }
+    .badge { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .pass { background: rgba(34,197,94,0.18); color: var(--ok); }
+    .fail { background: rgba(239,68,68,0.18); color: var(--bad); }
+    .warn { background: rgba(245,158,11,0.18); color: var(--warn); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>JALA Technologies — Manual Testing Assessment Dashboard</h1>
+      <p class="sub">Complete 21-Topic Deliverable Suite for JALA Student Skills Web App (v1.0) &amp; Magnus DMS (v2.1)</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <div class="kpi"><div class="num">25</div><div class="lbl">Test Scenarios (Peer Reviewed)</div></div>
+      <div class="kpi"><div class="num">28</div><div class="lbl">Test Cases Executed (100%)</div></div>
+      <div class="kpi"><div class="num" style="color:var(--ok)">23 (82.1%)</div><div class="lbl">Test Cases Passed</div></div>
+      <div class="kpi"><div class="num" style="color:var(--bad)">5</div><div class="lbl">Defects Drafted &amp; JIRA CSV</div></div>
+      <div class="kpi"><div class="num">100%</div><div class="lbl">RTM Coverage (23 Reqs)</div></div>
+    </div>
+
+    <h2>Student Creation &amp; Core Application Testing Results</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Student Creation Tab (11 Test Cases)</strong>: 9 Passed, 2 Failed (<span class="badge pass">81.8% Pass</span>). End-to-end creation (<code>TC_Create_10</code>) persists cleanly to the Home Grid.</li>
+        <li><strong>Login Page (4 Test Cases)</strong>: <span class="badge pass">100% Pass</span> (Admin-only enforcement, Forgot Password, invalid input handling).</li>
+        <li><strong>Home Page Search &amp; Grid (4 Test Cases)</strong>: 3 Passed, 1 Failed (<code>DEF-001</code>: Partial mobile search returns 0 rows).</li>
+        <li><strong>Edit / Update &amp; Pagination (3 Test Cases)</strong>: 2 Passed, 1 Failed (<code>DEF-004</code>: Page size 100 resets to 10).</li>
+        <li><strong>Delete Student Record (2 Test Cases)</strong>: 1 Passed, 1 Failed (<code>DEF-005</code>: Literal <code>&lt;&lt;Student Name&gt;&gt;</code> placeholder).</li>
+        <li><strong>Magnus DMS FDD v2.1 (4 Test Cases)</strong>: <span class="badge pass">100% Pass</span> (3 access paths, &gt;20MB warning, Minor/Major versioning, Check-Out lock &amp; override).</li>
+      </ul>
+    </div>
+
+    <h2>5 Defects Summary (Template + JIRA Import)</h2>
+    <table>
+      <thead>
+        <tr><th>Defect ID</th><th>JIRA Key</th><th>Module</th><th>Summary</th><th>Severity</th><th>Priority</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>DEF-001</td><td>MAG-101</td><td>Home Page / Search</td><td>Partial Mobile Number search returns 0 records</td><td>S2 (Major)</td><td>P2 (High)</td><td><span class="badge fail">Open</span></td></tr>
+        <tr><td>DEF-002</td><td>MAG-102</td><td>Student Creation Tab</td><td>First Name accepts numeric-only input ('12345')</td><td>S3 (Moderate)</td><td>P2 (High)</td><td><span class="badge fail">Open</span></td></tr>
+        <tr><td>DEF-003</td><td>MAG-103</td><td>Student Creation Tab</td><td>Description &gt;500 chars throws SQL truncation error</td><td><span class="badge fail">S1 (Critical)</span></td><td>P1 (Urgent)</td><td><span class="badge fail">Open</span></td></tr>
+        <tr><td>DEF-004</td><td>MAG-104</td><td>Home / Pagination</td><td>Selecting 100 records/page resets back to 10</td><td>S3 (Moderate)</td><td>P3 (Medium)</td><td><span class="badge fail">Open</span></td></tr>
+        <tr><td>DEF-005</td><td>MAG-105</td><td>Delete Student</td><td>Popup displays literal &lt;&lt;Student Name&gt;&gt; placeholder</td><td>S3 (Moderate)</td><td>P2 (High)</td><td><span class="badge fail">Open</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>21-Item JALA Assignment Checklist Mapping</h2>
+    <table>
+      <thead><tr><th>#</th><th>Assignment Topic</th><th>Artifact Location</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1–2</td><td>FDD/RD/FD/SRS/FRS, Version History, Wireframes, Flowcharts, Use Cases</td><td><code>01-documentation-and-theory/01_FDD_SRS_FRS_and_Artifacts.md</code></td><td><span class="badge pass">Done</span></td></tr>
+        <tr><td>3–7</td><td>25 Test Scenarios, Peer Review, 28 Test Cases (EP/BVA/DT/ST), Estimation</td><td><code>02-test-scenarios-and-cases/*.xlsx</code></td><td><span class="badge pass">Done</span></td></tr>
+        <tr><td>8–9</td><td>5 Defects in Defect Template &amp; JIRA CSV Import</td><td><code>03-defects-and-jira/5_Defects...docx</code> &amp; <code>JIRA_Import_5_Defects.csv</code></td><td><span class="badge pass">Done</span></td></tr>
+        <tr><td>10–14</td><td>DSR, Defect Status, Test Status, Weekly Status, RTM</td><td><code>04-reports-and-matrices/</code> &amp; <code>03-defects-and-jira/Defect_Log_and_Reports.xlsx</code></td><td><span class="badge pass">Done</span></td></tr>
+        <tr><td>15–16</td><td>Test Plan, Test Strategy &amp; Minutes of Meeting</td><td><code>05-plans-and-meetings/</code></td><td><span class="badge pass">Done</span></td></tr>
+        <tr><td>17–19, 21</td><td>SDLC, STLC, Agile/Scrum, Roles &amp; Testing Types</td><td><code>01-documentation-and-theory/02_SDLC_STLC_Agile_Roles_TestingTypes.md</code></td><td><span class="badge pass">Done</span></td></tr>
+        <tr><td>20</td><td>Test Cases: Pen, Water Bottle, Moon, Metro Card, Amazon Payment Gateway</td><td><code>06-object-and-app-testing/Object_and_System_Test_Cases.md</code></td><td><span class="badge pass">Done</span></td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
